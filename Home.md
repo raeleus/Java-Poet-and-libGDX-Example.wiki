@@ -41,6 +41,7 @@ public class ResourcesTemplate {
         regionShocked = textureAtlas.findRegion("shocked");
         regionUpset = textureAtlas.findRegion("upset");
     }
-}```
+}
+```
 
 Let’s start using this in the game code. And to save space, we’ll do a static import of the Resources class. That adds this line here. This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good.
