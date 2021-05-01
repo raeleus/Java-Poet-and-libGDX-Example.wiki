@@ -44,4 +44,87 @@ public class ResourcesTemplate {
 }
 ```
 
-Let’s start using this in the game code. And to save space, we’ll do a static import of the Resources class. That adds this line here. This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good.
+Let’s start using this in the game code. Open the Core class.To save space, we’ll do a static import of the Resources class.
+
+```java
+import static com.ray3k.javapoet.ResourcesTemplate.*;
+```
+
+This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new Gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good!
+
+The secret to creating a new subproject is to just copy an existing one. Copy the folder for desktop and name it automation. Then open the automation build.gradle inside to make some modifications.
+
+```groovy
+sourceCompatibility = 1.8
+sourceSets.main.java.srcDirs = [ "src/" ]
+sourceSets.main.resources.srcDirs = ["../core/assets"]
+
+project.ext.mainClassName = "com.ray3k.javapoet.desktop.GenerateResources"
+project.ext.assetsDir = new File("../core/assets")
+
+task run(dependsOn: classes, type: JavaExec) {
+    main = project.mainClassName
+    classpath = sourceSets.main.runtimeClasspath
+    standardInput = System.in
+    workingDir = project.assetsDir
+    ignoreExitValue = true
+}
+
+task debug(dependsOn: classes, type: JavaExec) {
+    main = project.mainClassName
+    classpath = sourceSets.main.runtimeClasspath
+    standardInput = System.in
+    workingDir = project.assetsDir
+    ignoreExitValue = true
+    debug = true
+}
+
+eclipse.project.name = appName + "-desktop"
+```
+
+You’re just changing the main class here. You don’t need the dist task. Then, let’s go to the build.gradle of the root project. Copy the block for desktop and make some more changes.
+
+```groovy
+...
+project(":desktop") {
+    apply plugin: "java-library"
+
+
+    dependencies {
+        implementation project(":core")
+        api "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+        api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+        
+    }
+}
+
+project(":automation") {
+    apply plugin: "java-library"
+
+
+    dependencies {
+        api "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+        api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+        api 'com.squareup:javapoet:1.13.0'
+
+    }
+}
+
+project(":core") {
+    apply plugin: "java-library"
+
+
+    dependencies {
+        api "com.badlogicgames.gdx:gdx:$gdxVersion"
+        
+    }
+}
+```
+
+Yes, we want access to libGDX, but we do not want to access the core project while we’re actively modifying it. Add the Java Poet dependency. The final step is to add to the settings.gradle in the root folder as well.
+
+```groovy
+include 'desktop', 'core', 'automation'
+```
+
+Load the gradle changes. Not too difficult…
