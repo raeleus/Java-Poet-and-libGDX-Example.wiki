@@ -46,7 +46,7 @@ public class ResourcesTemplate {
 
 ## Core
 
-Let’s start using this in the game code. Open the Core class.To save space, we’ll do a static import of the Resources class.
+Let’s start using this in the game code. Open the Core class. To save space, we’ll do a static import of the Resources class.
 
 ```java
 import static com.ray3k.javapoet.ResourcesTemplate.*;
@@ -212,10 +212,16 @@ project(":core") {
 }
 ```
 
-Yes, we want access to libGDX, but we do not want to access the core project while we’re actively modifying it. Add the Java Poet dependency. The final step is to add to the settings.gradle in the root folder as well.
+Yes, we want access to libGDX, but we do not want to access the core project while we’re actively modifying it. Add the Java Poet dependency.
+
+## root settings.gradle
+
+The final step is to add to the settings.gradle in the root folder as well.
 
 ```groovy
 include 'desktop', 'core', 'automation'
 ```
 
 Load the gradle changes. Not too difficult…
+
+
