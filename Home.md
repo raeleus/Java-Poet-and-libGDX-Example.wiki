@@ -291,6 +291,10 @@ for (FileHandle sfxFile : sfxFiles) {
 Not every file name makes for a good variable name. Dash and space are a no go, for example. Let’s write a couple handy methods to clean up these names as we go along.
 
 ```java
+private void create() {
+   ...
+}
+
 private static String toVariableName(String name) {
     name = name.replaceAll("^[./]*", "").replaceAll("[\\\\/\\-\\s]", "_").replaceAll("['\"]", "");
     String[] splits = name.split("_");
