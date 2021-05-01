@@ -137,7 +137,7 @@ public class Core extends ApplicationAdapter {
 
 This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new Gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good!
 
-## automation build.gradle
+## Automation build.gradle
 
 The secret to creating a new subproject is to just copy an existing one. Copy the folder for desktop and name it automation. Then open the automation build.gradle inside to make some modifications.
 
@@ -171,7 +171,7 @@ eclipse.project.name = appName + "-desktop"
 
 You’re just changing the main class here. You don’t need the dist task.
 
-## root build.gradle
+## Root build.gradle
 
 Now, let’s go to the build.gradle of the root project. Copy the block for desktop and make some more changes.
 
@@ -214,7 +214,7 @@ project(":core") {
 
 Yes, we want access to libGDX, but we do not want to access the core project while we’re actively modifying it. Add the Java Poet dependency.
 
-## root settings.gradle
+## Root settings.gradle
 
 The final step is to add to the settings.gradle in the root folder as well.
 
@@ -224,4 +224,41 @@ include 'desktop', 'core', 'automation'
 
 Load the gradle changes. Not too difficult…
 
+# Resource Generator
 
+It’s time to start working on the generator code. In the automation project, rename DesktopLauncher to GenerateResources. Lets rip out all the Core stuff and make our own application adapter. Make a create method.
+
+```java
+...
+
+public class GenerateResources extends ApplicationAdapter {
+	public static void main (String[] arg) {
+		Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
+		new Lwjgl3Application(new GenerateResources(), config);
+	}
+    
+    @Override
+    public void create() {
+
+    }
+
+...
+```
+
+Great, a blank canvas. We need the path to our sound effects so we’ll use some fancy Java techniques to produce a FileHandle instance. This will be relative to our main project so we don’t have to worry when we move our root folder around or copy it onto other computers.
+
+```java
+FileHandle sfxPath = new FileHandle(Paths.get("core/assets/sfx").toFile());
+```
+
+Next we’ll collect the sound effects in the assets folder. We’re simply peeking in the folder and finding all the MP3 files.
+
+```java
+FileHandle[] sfxFiles = sfxPath.list("mp3");
+```
+
+And then we’ll create a TextureAtlas from the associated file and capture every TextureRegion.
+```java
+TextureAtlas textureAtlas = new TextureAtlas(Gdx.files.internal("atlas/textures.atlas"));
+Array<AtlasRegion> regions = textureAtlas.getRegions();
+```
