@@ -262,3 +262,28 @@ And then we’ll create a TextureAtlas from the associated file and capture ever
 TextureAtlas textureAtlas = new TextureAtlas(Gdx.files.internal("atlas/textures.atlas"));
 Array<AtlasRegion> regions = textureAtlas.getRegions();
 ```
+
+## Automation with Java Poet
+
+This is when we get into Java Poet. The actual [documentation](https://github.com/square/javapoet) is pretty good and I do recommend giving it a look over before you dive into this on your own. But for now, I’ll give you the quick and dirty version. Poet uses a builder pattern to generate code. So this is how we construct the basic class and make it public.
+
+```java
+TypeSpec.Builder typeSpecBuilder = TypeSpec.classBuilder("Resources")
+        .addModifiers(Modifier.PUBLIC)
+```
+
+And this is how we add fields to the class. We’ll start with the asset manager.
+
+```java
+        .addField(AssetManager.class, "assetManager", Modifier.PUBLIC, Modifier.STATIC);
+```
+
+Continuing with all the sound effects.
+
+```java
+for (FileHandle sfxFile : sfxFiles) {
+    typeSpecBuilder.addField(Sound.class, toVariableName("sfx" + upperFirstChar(sfxFile.nameWithoutExtension())), Modifier.PUBLIC, Modifier.STATIC);
+}
+```
+
+Not every file name makes for a good variable name. Dash and space are a no go, for example. Let’s write a handy method to clean up these names as we go along. After that we’ll do the same process for the texture regions we collected. Very easy stuff. You can see how this can be expanded to accommodate any kind of asset.
