@@ -1,0 +1,46 @@
+# Java Poet and libGDX
+
+Java Poet. No, it’s not a way to bring a little Shakespeare into your libGDX projects. It’s a fantastic way to generate source code programmatically. Yes, that’s right. The future is here. Your code is gonna write the game for you! Well not exactly. We’re going to focus on something rather small and you can expand on these techniques on your own.
+
+What we’re going to do is generate source code to create static references for our assets such as sound effects and texture regions. Why would we want to do this though? Well, think about how you use asset manager. You add your files to the assets folder. You create an asset manager and manually add the file paths to load. Put up a loading progress bar. Then, within your game loop, you retrieve those assets via a get method. Sure, that all works fine, but think about a project where you have hundreds of sound effects and animations.
+
+The first hit you take is when you use `assetManager.get()`. String comparisons are expensive. You certainly do not want to do a lookup every single frame for every single entity. So, they tell you to cache the result. That’s okay, but think again about those hundreds of files. You’d have to manually write a few lines for every single asset. I actually found myself in this hell with my *libGDX vs Ray3K* jam game. I had hundreds of animations, skins, and skeletons to deal with. If I had a better system, I might have had time to add a few more characters.
+
+And then your sound engineer decides to rename a file. Now you’re a detective, trying to figure out why your game is suddenly not running. `Asset not loaded` What do you mean it’s not loaded? I typed it exactly… oh oh oh, it’s a capital L and it only breaks on certain platforms and doesn’t show up when you test locally. What the fuuuuuuuuu…
+
+Using Java Poet resolves both of these issues. My idea is to generate a Resources source file with static references to every single asset you need. Coupled with automatic polling of your assets folder, you will never need to write another boiler plate line to load and cache your assets again. This has an added benefit of allowing autocomplete to help you. You no longer need to browse through your files again when you forget a name. Poet is going to handle all of our imports and make sure all the statements are going to be nice and clean. No mess from trying to concatenate a bunch of strings manually.
+
+# Project Setup
+
+So, download this repository from the first branch PROJECT SETUP. It’s a simple demonstration that uses Asset Manager for a few textures and sounds. Before we get into Java Poet, let’s write a template of sorts to follow. The idea is that we want it to generate this exact file for us every time we run a certain command. Let’s call it ResourcesTemplate for now and save it in the Core project. We make the fields for an asset manager, the sound effects and texture regions. These are useless without values though, so we’re going to make a method to create the asset manager and load the files. We’re using finishLoading() for simplicity here, but you should tie this to a progress bar loading screen on your own.
+
+```java
+public class ResourcesTemplate {
+    public static AssetManager assetManager;
+    public static Sound sfxFart;
+    public static Sound sfxExcuseMe;
+    public static Sound sfxGrunt;
+    public static AtlasRegion regionBalloon;
+    public static AtlasRegion regionShocked;
+    public static AtlasRegion regionUpset;
+    
+    public static void loadAssets() {
+        assetManager = new AssetManager();
+        assetManager.load("sfx/fart.mp3", Sound.class);
+        assetManager.load("sfx/excuse-me.mp3", Sound.class);
+        assetManager.load("sfx/grunt.mp3", Sound.class);
+        assetManager.load("atlas/textures.atlas", TextureAtlas.class);
+        assetManager.finishLoading();
+        
+        sfxFart = assetManager.get("sfx/fart.mp3");
+        sfxExcuseMe = assetManager.get("sfx/excuse-me.mp3");
+        sfxGrunt = assetManager.get("sfx/grunt.mp3");
+        
+        TextureAtlas textureAtlas = assetManager.get("atlas/textures.atlas");
+        regionBalloon = textureAtlas.findRegion("balloon");
+        regionShocked = textureAtlas.findRegion("shocked");
+        regionUpset = textureAtlas.findRegion("upset");
+    }
+}```
+
+Let’s start using this in the game code. And to save space, we’ll do a static import of the Resources class. That adds this line here. This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good.
