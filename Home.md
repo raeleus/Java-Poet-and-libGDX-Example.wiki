@@ -348,7 +348,7 @@ for (FileHandle sfxFile : sfxFiles) {
 
 See that I’m passing in the path as a $S which inputs it as a String. It will take my file path and add appropriate escapes and quotes when it types the code. Then I pass in the Sound type.
 
-We don’t really need to dynamically load different texture atlases because this example only needs one. That’s an exercise for the coder to do later. We’ll just add a simple statement here to load the one we added and to finish loading.
+We don’t really need to dynamically load different texture atlases because this example only needs one. That’s an exercise for the coder to do later. We’ll just add a simple statement here to load the one we added and to finish loading all assets.
 
 ```java
 methodSpecBuilder.addStatement("assetManager.load(\"atlas/textures.atlas\", $T.class)", TextureAtlas.class)
