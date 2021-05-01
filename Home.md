@@ -44,10 +44,95 @@ public class ResourcesTemplate {
 }
 ```
 
+## Core
+
 Let’s start using this in the game code. Open the Core class.To save space, we’ll do a static import of the Resources class.
 
 ```java
 import static com.ray3k.javapoet.ResourcesTemplate.*;
+```
+
+Then we'll implement the resources throughout the "game" code.
+
+```java
+public class Core extends ApplicationAdapter {
+    SpriteBatch spriteBatch;
+    Array<Entity> entities;
+    static Vector2 temp = new Vector2();
+    
+	@Override
+	public void create () {
+	    spriteBatch = new SpriteBatch();
+	    entities = new Array<>();
+	    loadAssets();
+	    
+	    for (int i = 0; i < 15; i++) {
+	        Entity entity = new Entity();
+	        temp.set(MathUtils.random(50), 0)
+                    .rotateDeg(MathUtils.random(360));
+	        entity.x = 10 + MathUtils.random(Gdx.graphics.getWidth() - 20);
+            entity.y = 10 + MathUtils.random(Gdx.graphics.getHeight() - 20);
+	        entity.deltaX = temp.x;
+	        entity.deltaY = temp.y;
+	        entity.region = regionBalloon;
+	        entities.add(entity);
+        }
+	}
+
+	@Override
+	public void render () {
+		float delta = Gdx.graphics.getDeltaTime();
+		ScreenUtils.clear(0, 0, 0, 1);
+		
+		spriteBatch.begin();
+		for (Entity entity : entities) {
+		    entity.act(delta);
+            entity.draw();
+        }
+		spriteBatch.end();
+	}
+	
+	@Override
+	public void dispose () {
+	}
+	
+	public class Entity {
+	    TextureRegion region;
+	    float x;
+	    float y;
+	    float deltaX;
+	    float deltaY;
+	    
+	    public void act(float delta) {
+	        if (x < 0) {
+	            deltaX *= -1;
+	            region = regionBalloon;
+	            sfxFart.play();
+            } else if (x > Gdx.graphics.getWidth()) {
+                deltaX *= -1;
+	            region = regionUpset;
+	            sfxGrunt.play();
+            }
+	        
+            if (y < 0) {
+                deltaY *= -1;
+                region = regionShocked;
+                sfxExcuseMe.play();
+            } else if (y > Gdx.graphics.getHeight()) {
+                deltaY *= -1;
+                region = regionShocked;
+                sfxExcuseMe.play();
+            }
+            
+            x += deltaX * delta;
+            y += deltaY * delta;
+        }
+        
+        public void draw() {
+	        spriteBatch.draw(region, x, y);
+        }
+    }
+}
 ```
 
 This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new Gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good!
