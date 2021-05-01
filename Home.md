@@ -282,8 +282,73 @@ Continuing with all the sound effects.
 
 ```java
 for (FileHandle sfxFile : sfxFiles) {
-    typeSpecBuilder.addField(Sound.class, toVariableName("sfx" + upperFirstChar(sfxFile.nameWithoutExtension())), Modifier.PUBLIC, Modifier.STATIC);
+    typeSpecBuilder.addField(Sound.class,
+            toVariableName("sfx" + upperFirstChar(sfxFile.nameWithoutExtension())),
+            Modifier.PUBLIC, Modifier.STATIC);
 }
 ```
 
-Not every file name makes for a good variable name. Dash and space are a no go, for example. Let’s write a handy method to clean up these names as we go along. After that we’ll do the same process for the texture regions we collected. Very easy stuff. You can see how this can be expanded to accommodate any kind of asset.
+Not every file name makes for a good variable name. Dash and space are a no go, for example. Let’s write a couple handy methods to clean up these names as we go along.
+
+```java
+private static String toVariableName(String name) {
+    name = name.replaceAll("^[./]*", "").replaceAll("[\\\\/\\-\\s]", "_").replaceAll("['\"]", "");
+    String[] splits = name.split("_");
+    StringBuilder builder = new StringBuilder(splits[0]);
+    for (int i = 1; i < splits.length; i++) {
+        String split = splits[i];
+        builder.append(Character.toUpperCase(split.charAt(0)));
+        builder.append(split.substring(1));
+    }
+    
+    return builder.toString();
+}
+
+private static String upperFirstChar(String string) {
+    return Character.toUpperCase(string.charAt(0)) + string.substring(1);
+}
+```
+
+After that we’ll do the same process for the texture regions we collected. Very easy stuff. You can see how this can be expanded to accommodate any kind of asset.
+
+```java
+for (AtlasRegion region : textureAtlas.getRegions()) {
+    typeSpecBuilder.addField(AtlasRegion.class, 
+            toVariableName("region" + upperFirstChar(region.name)), 
+            Modifier.PUBLIC, Modifier.STATIC);
+}
+```
+
+Making a method is a little more challenging, but it’s still relatively easy. Make the method public, static.
+
+```java
+MethodSpec.Builder methodSpecBuilder = MethodSpec.methodBuilder("loadAssets")
+        .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+```
+
+We’ll create a statement here to set the assetmanager.
+
+```java
+        .addStatement("assetManager = new $T()", AssetManager.class);
+```
+
+Poet uses formatting very similar to String.format(). Notice that I am using a dollar sign place holder. $T stands for type and I pass in AssetManager.class as the argument. That ensures that the class name is entered correctly and all appropriate imports are handled. I can use as many placeholders and associated arguments as I want. If all goes well, we should have the same output as we had in our template.
+
+Next is to loop through every sound and add the statement to load it.
+
+```java
+for (FileHandle sfxFile : sfxFiles) {
+    methodSpecBuilder.addStatement("assetManager.load($S, $T.class)", "sfx/" + sfxFile.name(), Sound.class);
+}
+```
+
+See that I’m passing in the path as a $S which inputs it as a String. It will take my file path and add appropriate escapes and quotes when it types the code. Then I pass in the Sound type.
+
+We don’t really need to dynamically load different texture atlases because this example only needs one. That’s an exercise for the coder to do later. We’ll just add a simple statement here to load the one we added and to finish loading.
+
+```java
+methodSpecBuilder.addStatement("assetManager.load(\"atlas/textures.atlas\", $T.class)", TextureAtlas.class)
+        .addStatement("assetManager.finishLoading()");
+```
+
+
