@@ -137,6 +137,8 @@ public class Core extends ApplicationAdapter {
 
 This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new Gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good!
 
+## automation build.gradle
+
 The secret to creating a new subproject is to just copy an existing one. Copy the folder for desktop and name it automation. Then open the automation build.gradle inside to make some modifications.
 
 ```groovy
@@ -167,7 +169,11 @@ task debug(dependsOn: classes, type: JavaExec) {
 eclipse.project.name = appName + "-desktop"
 ```
 
-You’re just changing the main class here. You don’t need the dist task. Then, let’s go to the build.gradle of the root project. Copy the block for desktop and make some more changes.
+You’re just changing the main class here. You don’t need the dist task.
+
+## root build.gradle
+
+Now, let’s go to the build.gradle of the root project. Copy the block for desktop and make some more changes.
 
 ```groovy
 ...
