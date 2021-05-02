@@ -135,7 +135,17 @@ public class Core extends ApplicationAdapter {
 }
 ```
 
-This consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new Gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good!
+Try running the game. 
+
+![image](https://user-images.githubusercontent.com/12948924/116798045-bc906100-aaa0-11eb-87a6-1ec3dc6a4e95.png)
+
+or
+
+![image](https://user-images.githubusercontent.com/12948924/116798057-df227a00-aaa0-11eb-8015-e95a5543de4f.png)
+
+![image](https://user-images.githubusercontent.com/12948924/116797997-40961900-aaa0-11eb-86a7-8904be4366a6.png)
+
+This technique consolidates all asset gathering and you can stop right here if you don’t care about automation. But let’s go deeper. First we have to make a new Gradle subproject. We could put our code generation in Desktop, but this is not stuff we want to ship with our actual game. Also, if you make a mistake and generate a bad file, you’ll have to fix the file manually before you can run poet again. Not good!
 
 ## Automation build.gradle
 
@@ -368,7 +378,8 @@ for (FileHandle sfxFile : sfxFiles) {
 The same for the texture regions.
 
 ```java
-methodSpecBuilder.addStatement("$T textureAtlas = assetManager.get(\"atlas/textures.atlas\")", TextureAtlas.class);
+methodSpecBuilder.addStatement("$T textureAtlas = assetManager.get(\"atlas/textures.atlas\")",
+        TextureAtlas.class);
 for (AtlasRegion atlasRegion : regions) {
     methodSpecBuilder.addStatement("$L = textureAtlas.findRegion($S)",
             toVariableName("region" + upperFirstChar(atlasRegion.name)),
@@ -394,4 +405,22 @@ And finally, exit this temporary app. We only needed the GL thread for TextureAt
 Gdx.app.exit();
 ```
 
+# Testing and further steps
 
+Let’s run this bad boy and see what kind of damage we’ve done. We can right click the generator file and execute it directly to create a run configuration.
+
+![image](https://user-images.githubusercontent.com/12948924/116797940-ab932000-aa9f-11eb-976a-a576c3ca3c86.png)
+
+Or we can use the gradle command.
+
+![image](https://user-images.githubusercontent.com/12948924/116797951-cc5b7580-aa9f-11eb-94f2-44a987f551c8.png)
+
+Either way, we should have a brand-new Resources file in our core project. We’ll compare to our template. If all things go well, it should almost be character for character the exact same file. If it’s not, go back to your generator code and massage it a little. If you’re satisfied, delete the ResourcesTemplate class. Go to your core project and correct the static import.
+
+```java
+import static com.ray3k.javapoet.Resources.*;
+```
+
+When you run your game, it should work like before.
+
+![image](https://user-images.githubusercontent.com/12948924/116797997-40961900-aaa0-11eb-86a7-8904be4366a6.png)
