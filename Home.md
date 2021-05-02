@@ -135,11 +135,11 @@ public class Core extends ApplicationAdapter {
 }
 ```
 
-Try running the game. 
+Try running the game. With Idea you can create a run task by right clicking the DesktopLauncher and running the main method. 
 
 ![image](https://user-images.githubusercontent.com/12948924/116798045-bc906100-aaa0-11eb-87a6-1ec3dc6a4e95.png)
 
-or
+Or run the Gradle task.
 
 ![image](https://user-images.githubusercontent.com/12948924/116798057-df227a00-aaa0-11eb-8015-e95a5543de4f.png)
 
