@@ -355,4 +355,39 @@ methodSpecBuilder.addStatement("assetManager.load(\"atlas/textures.atlas\", $T.c
         .addStatement("assetManager.finishLoading()");
 ```
 
+Then we add statements to assign the sound variables. Variable names should be passed as literal values: $L.
+
+```java
+for (FileHandle sfxFile : sfxFiles) {
+    methodSpecBuilder.addStatement("$L = assetManager.get($S)", toVariableName("sfx" + upperFirstChar(sfxFile.nameWithoutExtension())), "sfx/" + sfxFile.name());
+}
+```
+
+The same for the texture regions.
+
+```java
+methodSpecBuilder.addStatement("$T textureAtlas = assetManager.get(\"atlas/textures.atlas\")", TextureAtlas.class);
+for (AtlasRegion atlasRegion : regions) {
+    methodSpecBuilder.addStatement("$L = textureAtlas.findRegion($S)", toVariableName("region" + upperFirstChar(atlasRegion.name)), atlasRegion.name);
+}
+```
+
+What’s left to do is that we need to build the class and write it to a file. This is just a few statements at the end of our method. I don’t know what your environment is like, but my indentations are four spaces. So, don’t forget to set your preference here.
+
+```java
+typeSpecBuilder.addMethod(methodSpecBuilder.build());
+JavaFile javaFile = JavaFile.builder("com.ray3k.javapoet", typeSpecBuilder.build())
+        .indent("    ")
+        .build();
+
+FileHandle target = new FileHandle(Paths.get("core/src/com/ray3k/javapoet/Resources.java").toFile());
+target.writeString(javaFile.toString(), false);
+```
+
+And finally, exit this temporary app. We only needed the GL thread for TextureAtlas.
+
+```java
+Gdx.app.exit();
+```
+
 
