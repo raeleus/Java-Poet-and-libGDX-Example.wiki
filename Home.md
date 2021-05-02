@@ -16,7 +16,7 @@ Using Java Poet resolves both of these issues. My idea is to generate a Resource
 
 # Project Setup
 
-So, download this repository from the first branch PROJECT SETUP. It’s a simple demonstration that uses Asset Manager for a few textures and sounds. Before we get into Java Poet, let’s write a template of sorts to follow. The idea is that we want it to generate this exact file for us every time we run a certain command. Let’s call it ResourcesTemplate for now and save it in the Core project. We make the fields for an asset manager, the sound effects and texture regions. These are useless without values though, so we’re going to make a method to create the asset manager and load the files. We’re using finishLoading() for simplicity here, but you should tie this to a progress bar loading screen on your own.
+So, download the [added-game](https://github.com/raeleus/Java-Poet-and-libGDX-Example/tree/added-game) branch from this repository. It’s a simple demonstration that uses Asset Manager for a few textures and sounds. Before we get into Java Poet, let’s write a template of sorts to follow. The idea is that we want it to generate this exact file for us every time we run a certain command. Let’s call it ResourcesTemplate for now and save it in the Core project. We make the fields for an asset manager, the sound effects and texture regions. These are useless without values though, so we’re going to make a method to create the asset manager and load the files. We’re using finishLoading() for simplicity here, but you should tie this to a progress bar loading screen on your own.
 
 ```java
 public class ResourcesTemplate {
@@ -439,4 +439,4 @@ Put your system to the test. Add some new sound files and make them squawk at in
 
 This is kind of wasteful though since your assets don’t usually change that often and it adds more time to get your run process going.
 
-You’re done! You’ve made it to the end. The point of exercise is to expose you to the automation design pattern. It’s really up to you to make the most of it. I use it all the time when I work with my animations and data. It’s a matter of applying it to your own workflow. Keep the skies clear my fellow GDXers!
+You’re done! You’ve made it to the end. To see the completed solution, clone the [completed-solution](https://github.com/raeleus/Java-Poet-and-libGDX-Example/tree/completed-solution) branch. The point of exercise is to expose you to the automation design pattern. It’s really up to you to make the most of it. I use it all the time when I work with my animations and data. It’s a matter of applying it to your own workflow. Keep the skies clear my fellow GDXers!
