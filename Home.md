@@ -424,3 +424,11 @@ import static com.ray3k.javapoet.Resources.*;
 When you run your game, it should work like before.
 
 ![image](https://user-images.githubusercontent.com/12948924/116797997-40961900-aaa0-11eb-86a7-8904be4366a6.png)
+
+Put your system to the test. Add some new sound files and make them squawk at intervals in the game. Modify the TextureAtlas. You can run the generator task manually every time you add a new asset, or you can automatically call it every time you run your game.
+
+![image](https://user-images.githubusercontent.com/12948924/116798268-b602e900-aaa2-11eb-803f-1f8416a76111.png)
+
+This is kind of wasteful though since your assets don’t usually change that often and it adds more time to get your run process going.
+
+You’re done! You’ve made it to the end. The point of exercise is to expose you to the automation design pattern. It’s really up to you to make the most of it. I use it all the time when I work with my animations and data. It’s a matter of applying it to your own workflow. Keep the skies clear my fellow GDXers!
