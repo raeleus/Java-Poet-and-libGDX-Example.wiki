@@ -160,7 +160,7 @@ sourceCompatibility = 1.8
 sourceSets.main.java.srcDirs = [ "src/" ]
 sourceSets.main.resources.srcDirs = ["../core/assets"]
 
-project.ext.mainClassName = "com.ray3k.javapoet.desktop.GenerateResources"
+project.ext.mainClassName = "com.ray3k.javapoet.automation.GenerateResources"
 project.ext.assetsDir = new File("../core/assets")
 
 task run(dependsOn: classes, type: JavaExec) {
@@ -180,10 +180,10 @@ task debug(dependsOn: classes, type: JavaExec) {
     debug = true
 }
 
-eclipse.project.name = appName + "-desktop"
+eclipse.project.name = appName + "-automation"
 ```
 
-You’re just changing the main class here. You don’t need the dist task.
+You’re just changing the main class here and switching desktop for automation. You don’t need the dist task.
 
 ## Root build.gradle
 
@@ -240,7 +240,11 @@ Load the gradle changes. Not too difficult…
 
 # Resource Generator
 
-It’s time to start working on the generator code. In the automation project, rename DesktopLauncher to GenerateResources. Lets rip out all the Core stuff and make our own application adapter. Make a create method.
+It’s time to start working on the generator code. In the automation project, rename DesktopLauncher to GenerateResources and change the package to “com.ray3k.javapoet.automation”. 
+
+![image](https://user-images.githubusercontent.com/12948924/116801407-8feb4200-aabe-11eb-9739-3f7fe89133e4.png)
+
+Lets rip out all the Core stuff and make our own application adapter. Make a create method.
 
 ```java
 ...
