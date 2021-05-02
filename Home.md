@@ -4,7 +4,11 @@ Java Poet. No, it’s not a way to bring a little Shakespeare into your libGDX p
 
 What we’re going to do is generate source code to create static references for our assets such as sound effects and texture regions. Why would we want to do this though? Well, think about how you use asset manager. You add your files to the assets folder. You create an asset manager and manually add the file paths to load. Put up a loading progress bar. Then, within your game loop, you retrieve those assets via a get method. Sure, that all works fine, but think about a project where you have hundreds of sound effects and animations.
 
-The first hit you take is when you use `assetManager.get()`. String comparisons are expensive. You certainly do not want to do a lookup every single frame for every single entity. So, they tell you to cache the result. That’s okay, but think again about those hundreds of files. You’d have to manually write a few lines for every single asset. I actually found myself in this hell with my *libGDX vs Ray3K* jam game. I had hundreds of animations, skins, and skeletons to deal with. If I had a better system, I might have had time to add a few more characters.
+The first hit you take is when you use `assetManager.get()`. String comparisons are expensive. You certainly do not want to do a lookup every single frame for every single entity. So, they tell you to cache the result. That’s okay, but think again about those hundreds of files. You’d have to manually write a few lines for every single asset. I actually found myself in this hell with my *libGDX vs Ray3K* jam game.
+
+![image](https://user-images.githubusercontent.com/12948924/116798316-16922600-aaa3-11eb-87f9-a657fe277e99.png)
+
+I had hundreds of animations, skins, and skeletons to deal with. If I had a better system, I might have had time to add a few more characters.
 
 And then your sound engineer decides to rename a file. Now you’re a detective, trying to figure out why your game is suddenly not running. `Asset not loaded` What do you mean it’s not loaded? I typed it exactly… oh oh oh, it’s a capital L and it only breaks on certain platforms and doesn’t show up when you test locally. What the fuuuuuuuuu…
 
