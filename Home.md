@@ -359,7 +359,9 @@ Then we add statements to assign the sound variables. Variable names should be p
 
 ```java
 for (FileHandle sfxFile : sfxFiles) {
-    methodSpecBuilder.addStatement("$L = assetManager.get($S)", toVariableName("sfx" + upperFirstChar(sfxFile.nameWithoutExtension())), "sfx/" + sfxFile.name());
+    methodSpecBuilder.addStatement("$L = assetManager.get($S)",
+            toVariableName("sfx" + upperFirstChar(sfxFile.nameWithoutExtension())),
+            "sfx/" + sfxFile.name());
 }
 ```
 
@@ -368,7 +370,9 @@ The same for the texture regions.
 ```java
 methodSpecBuilder.addStatement("$T textureAtlas = assetManager.get(\"atlas/textures.atlas\")", TextureAtlas.class);
 for (AtlasRegion atlasRegion : regions) {
-    methodSpecBuilder.addStatement("$L = textureAtlas.findRegion($S)", toVariableName("region" + upperFirstChar(atlasRegion.name)), atlasRegion.name);
+    methodSpecBuilder.addStatement("$L = textureAtlas.findRegion($S)",
+            toVariableName("region" + upperFirstChar(atlasRegion.name)),
+            atlasRegion.name);
 }
 ```
 
