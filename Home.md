@@ -28,6 +28,7 @@ public class ResourcesTemplate {
     public static AtlasRegion regionBalloon;
     public static AtlasRegion regionShocked;
     public static AtlasRegion regionUpset;
+    public static AtlasRegion regionExclaim;
     
     public static void loadAssets() {
         assetManager = new AssetManager();
