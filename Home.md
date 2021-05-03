@@ -33,17 +33,20 @@ public class ResourcesTemplate {
         assetManager.load("sfx/fart.mp3", Sound.class);
         assetManager.load("sfx/excuse-me.mp3", Sound.class);
         assetManager.load("sfx/grunt.mp3", Sound.class);
+        assetManager.load("sfx/hey.mp3", Sound.class);
         assetManager.load("atlas/textures.atlas", TextureAtlas.class);
         assetManager.finishLoading();
         
         sfxFart = assetManager.get("sfx/fart.mp3");
         sfxExcuseMe = assetManager.get("sfx/excuse-me.mp3");
         sfxGrunt = assetManager.get("sfx/grunt.mp3");
+        sfxHey = assetManager.get("sfx/hey.mp3");
         
         TextureAtlas textureAtlas = assetManager.get("atlas/textures.atlas");
         regionBalloon = textureAtlas.findRegion("balloon");
         regionShocked = textureAtlas.findRegion("shocked");
         regionUpset = textureAtlas.findRegion("upset");
+        regionExclaim = textureAtlas.findRegion("exclaim");
     }
 }
 ```
