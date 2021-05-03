@@ -24,6 +24,7 @@ public class ResourcesTemplate {
     public static Sound sfxFart;
     public static Sound sfxExcuseMe;
     public static Sound sfxGrunt;
+    public static Sound sfxHey;
     public static AtlasRegion regionBalloon;
     public static AtlasRegion regionShocked;
     public static AtlasRegion regionUpset;
