@@ -233,6 +233,30 @@ project(":core") {
 
 Yes, we want access to libGDX, but we do not want to access the core project while we’re actively modifying it. Add the Java Poet dependency.
 
+## .gitignore
+
+While we're here, open the .gitignore file and make sure the automation build files don't get committed for our git users.
+
+```
+...
+## Android Studio and Intellij and Android in general
+/android/libs/armeabi/
+/android/libs/armeabi-v7a/
+/android/libs/arm64-v8a/
+/android/libs/x86/
+/android/libs/x86_64/
+/android/gen/
+.idea/
+*.ipr
+*.iws
+*.iml
+/android/out/
+com_crashlytics_export_strings.xml
+/desktop/out/
+/automation/out/
+...
+```
+
 ## Root settings.gradle
 
 The final step is to add to the settings.gradle in the root folder as well.
